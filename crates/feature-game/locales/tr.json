@@ -542,6 +542,10 @@
   "game.mods.load_later": "Daha sonra yükle",
   "game.mods.load_order": "Yükleme sırası",
   "game.mods.loading": "Yükleniyor…",
+  "game.mods.loot_reset": "LOOT sırasını sıfırla",
+  "game.mods.loot_sort": "LOOT ile sırala",
+  "game.mods.loot_sort_tip": "Yalnızca eklentileri sıralar. Hangi modun dosyaların üzerine yazacağı listedeki gibi kalır.",
+  "game.mods.loot_sorted": "LOOT {count} eklentiyi sıraladı",
   "game.mods.loses_to_one": "{name}, bunun {count} dosyasını değiştirir",
   "game.mods.loses_to_other": "{name}, bunun {count} dosyasını değiştirir",
   "game.mods.method_links": "Oynarken oyun klasörüne bağlanır, sonra geri alınır. Bir modun değiştirdiği oyun dosyaları kenara alınır ve yerine konur.",
@@ -1084,5 +1088,9 @@
   "game.menu.download_metadata": "Meta verileri indir",
   "game.info.details_from_sources": "{sources} kaynağından ayrıntılar",
   "game.info.fix_match": "Eşleşmeyi düzelt",
-  "game.info.download_launchbox": "LaunchBox indir (~110 MB)"
+  "game.info.download_launchbox": "LaunchBox indir (~110 MB)",
+  "game.mods.plugin_one": "Eklenti no. {n}",
+  "game.mods.plugin_range": "Eklentiler no. {first}-{last}",
+  "game.mods.loot_align": "Listeyi LOOT'a uydur",
+  "game.mods.loot_align_tip": "Modları eklenti sırasına göre taşır. Aynı dosyada hangi modun kazandığını değiştirir."
 }

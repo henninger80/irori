@@ -542,6 +542,10 @@
   "game.mods.load_later": "Завантажувати пізніше",
   "game.mods.load_order": "Порядок завантаження",
   "game.mods.loading": "Завантаження…",
+  "game.mods.loot_reset": "Скинути порядок LOOT",
+  "game.mods.loot_sort": "Сортувати через LOOT",
+  "game.mods.loot_sort_tip": "Сортує лише плагіни. Який мод замінює файли, і далі визначає список.",
+  "game.mods.loot_sorted": "LOOT відсортував плагіни: {count}",
   "game.mods.loses_to_one": "{name} замінює його файли (файлів: {count})",
   "game.mods.loses_to_other": "{name} замінює його файли (файлів: {count})",
   "game.mods.method_links": "Під час гри пов’язуються з текою гри, а потім прибираються. Файли гри, які замінює мод, відкладаються й повертаються на місце.",
@@ -1084,5 +1088,9 @@
   "game.menu.download_metadata": "Завантажити метадані",
   "game.info.details_from_sources": "Деталі з {sources}",
   "game.info.fix_match": "Виправити збіг",
-  "game.info.download_launchbox": "Завантажити LaunchBox (~110 МБ)"
+  "game.info.download_launchbox": "Завантажити LaunchBox (~110 МБ)",
+  "game.mods.plugin_one": "Плагін № {n}",
+  "game.mods.plugin_range": "Плагіни № {first}-{last}",
+  "game.mods.loot_align": "Вирівняти список за LOOT",
+  "game.mods.loot_align_tip": "Переміщує моди за порядком плагінів. Змінюється, який мод перемагає за однакових файлів."
 }

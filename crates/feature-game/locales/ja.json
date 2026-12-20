@@ -542,6 +542,10 @@
   "game.mods.load_later": "後に読み込む",
   "game.mods.load_order": "読み込み順",
   "game.mods.loading": "読み込み中…",
+  "game.mods.loot_reset": "LOOTの順番を解除",
+  "game.mods.loot_sort": "LOOTで並べ替え",
+  "game.mods.loot_sort_tip": "プラグインのみを並べ替えます。ファイルを上書きするModは一覧の順番のままです。",
+  "game.mods.loot_sorted": "LOOTが{count}個のプラグインを並べ替えました",
   "game.mods.loses_to_one": "{name} がこのファイルを {count} 個置き換えます",
   "game.mods.loses_to_other": "{name} がこのファイルを {count} 個置き換えます",
   "game.mods.method_links": "プレイ中だけゲームフォルダーにリンクされ、終了後に取り除かれます。Mod が置き換えるゲームファイルは退避され、元に戻されます。",
@@ -1084,5 +1088,9 @@
   "game.menu.download_metadata": "メタデータをダウンロード",
   "game.info.details_from_sources": "詳細提供: {sources}",
   "game.info.fix_match": "一致を修正",
-  "game.info.download_launchbox": "LaunchBoxをダウンロード（約110 MB）"
+  "game.info.download_launchbox": "LaunchBoxをダウンロード（約110 MB）",
+  "game.mods.plugin_one": "プラグイン #{n}",
+  "game.mods.plugin_range": "プラグイン #{first}-{last}",
+  "game.mods.loot_align": "リストを LOOT に合わせる",
+  "game.mods.loot_align_tip": "プラグインの順序に合わせて MOD を並べ替えます。同じファイルを持つ MOD の優先が変わります。"
 }

@@ -542,6 +542,10 @@
   "game.mods.load_later": "推后加载",
   "game.mods.load_order": "加载顺序",
   "game.mods.loading": "正在加载…",
+  "game.mods.loot_reset": "重置 LOOT 顺序",
+  "game.mods.loot_sort": "使用 LOOT 排序",
+  "game.mods.loot_sort_tip": "仅排序插件。哪个模组覆盖文件仍以列表顺序为准。",
+  "game.mods.loot_sorted": "LOOT 已排序 {count} 个插件",
   "game.mods.loses_to_one": "{name} 替换了它的 {count} 个文件",
   "game.mods.loses_to_other": "{name} 替换了它的 {count} 个文件",
   "game.mods.method_links": "游玩时链接到游戏文件夹，结束后移除。被模组替换的游戏文件会先移到一旁，之后放回原处。",
@@ -1084,5 +1088,9 @@
   "game.menu.download_metadata": "下载元数据",
   "game.info.details_from_sources": "详情来源：{sources}",
   "game.info.fix_match": "修正匹配",
-  "game.info.download_launchbox": "下载 LaunchBox（约 110 MB）"
+  "game.info.download_launchbox": "下载 LaunchBox（约 110 MB）",
+  "game.mods.plugin_one": "插件 #{n}",
+  "game.mods.plugin_range": "插件 #{first}-{last}",
+  "game.mods.loot_align": "按 LOOT 调整列表",
+  "game.mods.loot_align_tip": "按插件顺序移动模组。这会改变两个模组含相同文件时由哪个生效。"
 }

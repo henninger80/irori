@@ -542,6 +542,10 @@
   "game.mods.load_later": "Încarcă mai târziu",
   "game.mods.load_order": "Ordinea de încărcare",
   "game.mods.loading": "Se încarcă…",
+  "game.mods.loot_reset": "Resetează ordinea LOOT",
+  "game.mods.loot_sort": "Sortează cu LOOT",
+  "game.mods.loot_sort_tip": "Sortează doar pluginurile. Modul care suprascrie fișiere rămâne cel din listă.",
+  "game.mods.loot_sorted": "LOOT a sortat {count} pluginuri",
   "game.mods.loses_to_one": "{name} îi înlocuiește {count} fișier",
   "game.mods.loses_to_other": "{name} îi înlocuiește fișiere: {count}",
   "game.mods.method_links": "Legate în folderul jocului cât joci și scoase după aceea. Fișierele jocului înlocuite de un mod sunt puse deoparte și puse la loc.",
@@ -1084,5 +1088,9 @@
   "game.menu.download_metadata": "Descarcă metadate",
   "game.info.details_from_sources": "Detalii din {sources}",
   "game.info.fix_match": "Corectează potrivirea",
-  "game.info.download_launchbox": "Descarcă LaunchBox (~110 MB)"
+  "game.info.download_launchbox": "Descarcă LaunchBox (~110 MB)",
+  "game.mods.plugin_one": "Plugin nr. {n}",
+  "game.mods.plugin_range": "Pluginuri nr. {first}-{last}",
+  "game.mods.loot_align": "Potrivește lista cu LOOT",
+  "game.mods.loot_align_tip": "Mută modurile după ordinea pluginurilor. Se schimbă ce mod câștigă pentru același fișier."
 }

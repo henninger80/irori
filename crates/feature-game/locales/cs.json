@@ -542,6 +542,10 @@
   "game.mods.load_later": "Načíst později",
   "game.mods.load_order": "Pořadí načítání",
   "game.mods.loading": "Načítání…",
+  "game.mods.loot_reset": "Zrušit řazení LOOT",
+  "game.mods.loot_sort": "Seřadit pomocí LOOT",
+  "game.mods.loot_sort_tip": "Řadí jen pluginy. Které mody přepisují soubory, zůstává podle seznamu.",
+  "game.mods.loot_sorted": "LOOT seřadil pluginy: {count}",
   "game.mods.loses_to_one": "{name} nahrazuje jeho soubory (počet: {count})",
   "game.mods.loses_to_other": "{name} nahrazuje jeho soubory (počet: {count})",
   "game.mods.method_links": "Při hraní se do složky hry propojí a potom se zase odeberou. Soubory hry, které mód nahrazuje, se odloží a vrátí zpět.",
@@ -1084,5 +1088,9 @@
   "game.menu.download_metadata": "Stáhnout metadata",
   "game.info.details_from_sources": "Podrobnosti z: {sources}",
   "game.info.fix_match": "Opravit shodu",
-  "game.info.download_launchbox": "Stáhnout LaunchBox (~110 MB)"
+  "game.info.download_launchbox": "Stáhnout LaunchBox (~110 MB)",
+  "game.mods.plugin_one": "Plugin č. {n}",
+  "game.mods.plugin_range": "Pluginy č. {first}-{last}",
+  "game.mods.loot_align": "Přizpůsobit seznam LOOT",
+  "game.mods.loot_align_tip": "Přesune módy podle pořadí pluginů. Změní se, který mód vyhraje u stejných souborů."
 }

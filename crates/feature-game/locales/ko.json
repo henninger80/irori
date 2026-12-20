@@ -542,6 +542,10 @@
   "game.mods.load_later": "나중에 불러오기",
   "game.mods.load_order": "불러오기 순서",
   "game.mods.loading": "불러오는 중…",
+  "game.mods.loot_reset": "LOOT 순서 초기화",
+  "game.mods.loot_sort": "LOOT로 정렬",
+  "game.mods.loot_sort_tip": "플러그인만 정렬합니다. 파일을 덮어쓰는 모드는 목록 순서를 따릅니다.",
+  "game.mods.loot_sorted": "LOOT가 플러그인 {count}개를 정렬했습니다",
   "game.mods.loses_to_one": "{name}이(가) 이 모드의 파일 {count}개를 대체합니다",
   "game.mods.loses_to_other": "{name}이(가) 이 모드의 파일 {count}개를 대체합니다",
   "game.mods.method_links": "플레이하는 동안 게임 폴더에 연결되고 끝나면 제거됩니다. 모드가 대체하는 게임 파일은 따로 보관했다가 되돌려 놓습니다.",
@@ -1084,5 +1088,9 @@
   "game.menu.download_metadata": "메타데이터 다운로드",
   "game.info.details_from_sources": "세부 정보 출처: {sources}",
   "game.info.fix_match": "일치 항목 수정",
-  "game.info.download_launchbox": "LaunchBox 다운로드 (~110 MB)"
+  "game.info.download_launchbox": "LaunchBox 다운로드 (~110 MB)",
+  "game.mods.plugin_one": "플러그인 #{n}",
+  "game.mods.plugin_range": "플러그인 #{first}-{last}",
+  "game.mods.loot_align": "목록을 LOOT에 맞추기",
+  "game.mods.loot_align_tip": "플러그인 순서에 맞춰 모드를 이동합니다. 같은 파일을 가진 모드 중 우선하는 모드가 바뀝니다."
 }

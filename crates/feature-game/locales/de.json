@@ -542,6 +542,10 @@
   "game.mods.load_later": "Später laden",
   "game.mods.load_order": "Ladereihenfolge",
   "game.mods.loading": "Wird geladen…",
+  "game.mods.loot_reset": "LOOT-Sortierung zurücksetzen",
+  "game.mods.loot_sort": "Mit LOOT sortieren",
+  "game.mods.loot_sort_tip": "Sortiert nur die Plugins. Welche Mod Dateien überschreibt, bleibt wie in der Liste.",
+  "game.mods.loot_sorted": "LOOT hat {count} Plugins sortiert",
   "game.mods.loses_to_one": "{name} ersetzt {count} ihrer Dateien",
   "game.mods.loses_to_other": "{name} ersetzt {count} ihrer Dateien",
   "game.mods.method_links": "Beim Spielen in den Spielordner verlinkt und danach wieder entfernt. Spieldateien, die eine Mod ersetzt, werden beiseitegelegt und zurückgelegt.",
@@ -1084,5 +1088,9 @@
   "game.menu.download_metadata": "Metadaten herunterladen",
   "game.info.details_from_sources": "Details von {sources}",
   "game.info.fix_match": "Zuordnung korrigieren",
-  "game.info.download_launchbox": "LaunchBox herunterladen (~110 MB)"
+  "game.info.download_launchbox": "LaunchBox herunterladen (~110 MB)",
+  "game.mods.plugin_one": "Plugin {n}",
+  "game.mods.plugin_range": "Plugins {first}-{last}",
+  "game.mods.loot_align": "Liste an LOOT anpassen",
+  "game.mods.loot_align_tip": "Verschiebt die Mods passend zur Plugin-Reihenfolge. Das ändert, welche Mod bei gleichen Dateien gewinnt."
 }

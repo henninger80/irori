@@ -542,6 +542,10 @@
   "game.mods.load_later": "Загружать позже",
   "game.mods.load_order": "Порядок загрузки",
   "game.mods.loading": "Загрузка…",
+  "game.mods.loot_reset": "Сбросить порядок LOOT",
+  "game.mods.loot_sort": "Сортировать через LOOT",
+  "game.mods.loot_sort_tip": "Сортирует только плагины. Какой мод заменяет файлы, по-прежнему определяет список.",
+  "game.mods.loot_sorted": "LOOT отсортировал плагины: {count}",
   "game.mods.loses_to_one": "{name} заменяет его файлы (файлов: {count})",
   "game.mods.loses_to_other": "{name} заменяет его файлы (файлов: {count})",
   "game.mods.method_links": "Во время игры связываются с папкой игры, а после убираются. Файлы игры, которые заменяет мод, откладываются и возвращаются на место.",
@@ -1084,5 +1088,9 @@
   "game.menu.download_metadata": "Скачать метаданные",
   "game.info.details_from_sources": "Сведения из {sources}",
   "game.info.fix_match": "Исправить совпадение",
-  "game.info.download_launchbox": "Скачать LaunchBox (~110 МБ)"
+  "game.info.download_launchbox": "Скачать LaunchBox (~110 МБ)",
+  "game.mods.plugin_one": "Плагин № {n}",
+  "game.mods.plugin_range": "Плагины № {first}-{last}",
+  "game.mods.loot_align": "Выровнять список по LOOT",
+  "game.mods.loot_align_tip": "Перемещает моды по порядку плагинов. Меняется, какой мод побеждает при одинаковых файлах."
 }

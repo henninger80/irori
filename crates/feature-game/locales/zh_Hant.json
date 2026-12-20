@@ -542,6 +542,10 @@
   "game.mods.load_later": "延後載入",
   "game.mods.load_order": "載入順序",
   "game.mods.loading": "正在載入…",
+  "game.mods.loot_reset": "重設 LOOT 順序",
+  "game.mods.loot_sort": "使用 LOOT 排序",
+  "game.mods.loot_sort_tip": "僅排序外掛。哪個模組覆蓋檔案仍以清單順序為準。",
+  "game.mods.loot_sorted": "LOOT 已排序 {count} 個外掛",
   "game.mods.loses_to_one": "{name} 取代了它的 {count} 個檔案",
   "game.mods.loses_to_other": "{name} 取代了它的 {count} 個檔案",
   "game.mods.method_links": "遊玩時連結到遊戲資料夾，結束後移除。被模組取代的遊戲檔案會先移到一旁，之後放回原處。",
@@ -1084,5 +1088,9 @@
   "game.menu.download_metadata": "下載中繼資料",
   "game.info.details_from_sources": "詳情來源：{sources}",
   "game.info.fix_match": "修正配對",
-  "game.info.download_launchbox": "下載 LaunchBox（約 110 MB）"
+  "game.info.download_launchbox": "下載 LaunchBox（約 110 MB）",
+  "game.mods.plugin_one": "外掛 #{n}",
+  "game.mods.plugin_range": "外掛 #{first}-{last}",
+  "game.mods.loot_align": "依 LOOT 調整清單",
+  "game.mods.loot_align_tip": "依外掛順序移動模組。這會改變兩個模組含相同檔案時由哪個生效。"
 }

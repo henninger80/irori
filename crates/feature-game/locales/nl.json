@@ -542,6 +542,10 @@
   "game.mods.load_later": "Later laden",
   "game.mods.load_order": "Laadvolgorde",
   "game.mods.loading": "Laden…",
+  "game.mods.loot_reset": "LOOT-volgorde herstellen",
+  "game.mods.loot_sort": "Sorteren met LOOT",
+  "game.mods.loot_sort_tip": "Sorteert alleen plugins. Welke mod bestanden overschrijft, blijft volgens de lijst.",
+  "game.mods.loot_sorted": "LOOT heeft {count} plugins gesorteerd",
   "game.mods.loses_to_one": "{name} vervangt {count} van zijn bestanden",
   "game.mods.loses_to_other": "{name} vervangt {count} van zijn bestanden",
   "game.mods.method_links": "Tijdens het spelen in de gamemap gekoppeld en daarna weer verwijderd. Gamebestanden die een mod vervangt, worden apart gezet en teruggezet.",
@@ -1084,5 +1088,9 @@
   "game.menu.download_metadata": "Metadata downloaden",
   "game.info.details_from_sources": "Details van {sources}",
   "game.info.fix_match": "Match corrigeren",
-  "game.info.download_launchbox": "LaunchBox downloaden (~110 MB)"
+  "game.info.download_launchbox": "LaunchBox downloaden (~110 MB)",
+  "game.mods.plugin_one": "Plugin nr. {n}",
+  "game.mods.plugin_range": "Plugins nr. {first}-{last}",
+  "game.mods.loot_align": "Lijst aan LOOT aanpassen",
+  "game.mods.loot_align_tip": "Verplaatst de mods naar de volgorde van de plugins. Dit verandert welke mod wint bij hetzelfde bestand."
 }

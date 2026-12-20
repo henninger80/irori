@@ -542,6 +542,10 @@
   "game.mods.load_later": "Läs in senare",
   "game.mods.load_order": "Inläsningsordning",
   "game.mods.loading": "Läser in…",
+  "game.mods.loot_reset": "Återställ LOOT-ordningen",
+  "game.mods.loot_sort": "Sortera med LOOT",
+  "game.mods.loot_sort_tip": "Sorterar bara insticksfiler. Vilken modd som skriver över filer följer listan.",
+  "game.mods.loot_sorted": "LOOT sorterade {count} insticksfiler",
   "game.mods.loses_to_one": "{name} ersätter {count} av dess filer",
   "game.mods.loses_to_other": "{name} ersätter {count} av dess filer",
   "game.mods.method_links": "Länkas in i spelmappen medan du spelar och tas bort efteråt. Spelfiler som en modd ersätter läggs undan och läggs tillbaka.",
@@ -1084,5 +1088,9 @@
   "game.menu.download_metadata": "Hämta metadata",
   "game.info.details_from_sources": "Detaljer från {sources}",
   "game.info.fix_match": "Korrigera träff",
-  "game.info.download_launchbox": "Ladda ner LaunchBox (~110 MB)"
+  "game.info.download_launchbox": "Ladda ner LaunchBox (~110 MB)",
+  "game.mods.plugin_one": "Plugin nr {n}",
+  "game.mods.plugin_range": "Plugins nr {first}-{last}",
+  "game.mods.loot_align": "Anpassa listan efter LOOT",
+  "game.mods.loot_align_tip": "Flyttar mods efter pluginordningen. Det ändrar vilken mod som vinner vid samma fil."
 }

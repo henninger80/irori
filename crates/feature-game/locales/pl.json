@@ -542,6 +542,10 @@
   "game.mods.load_later": "Wczytaj później",
   "game.mods.load_order": "Kolejność wczytywania",
   "game.mods.loading": "Wczytywanie…",
+  "game.mods.loot_reset": "Cofnij sortowanie LOOT",
+  "game.mods.loot_sort": "Sortuj przez LOOT",
+  "game.mods.loot_sort_tip": "Sortuje tylko wtyczki. To, który mod nadpisuje pliki, nadal wynika z listy.",
+  "game.mods.loot_sorted": "LOOT posortował wtyczki: {count}",
   "game.mods.loses_to_one": "{name} zastępuje jego pliki (liczba: {count})",
   "game.mods.loses_to_other": "{name} zastępuje jego pliki (liczba: {count})",
   "game.mods.method_links": "Podczas gry dowiązywane do folderu gry, a potem usuwane. Pliki gry zastępowane przez mod są odkładane i przywracane.",
@@ -1084,5 +1088,9 @@
   "game.menu.download_metadata": "Pobierz metadane",
   "game.info.details_from_sources": "Szczegóły z: {sources}",
   "game.info.fix_match": "Popraw dopasowanie",
-  "game.info.download_launchbox": "Pobierz LaunchBox (~110 MB)"
+  "game.info.download_launchbox": "Pobierz LaunchBox (~110 MB)",
+  "game.mods.plugin_one": "Plugin nr {n}",
+  "game.mods.plugin_range": "Pluginy nr {first}-{last}",
+  "game.mods.loot_align": "Dopasuj listę do LOOT",
+  "game.mods.loot_align_tip": "Przenosi mody zgodnie z kolejnością pluginów. Zmienia to, który mod wygrywa przy tym samym pliku."
 }
