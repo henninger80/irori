@@ -3288,5 +3288,9 @@
   "settings.field.lutris.tip": "Fyller i saknade beskrivningar, genrer och bilder när du öppnar ett spel.",
   "settings.field.wikipedia.label": "Wikipedia",
   "settings.field.wikipedia.tip": "Lokaliserad sammanfattning i sista hand när ingen annan källa har en beskrivning.",
-  "settings.launchbox.download": "Hämta (~110 MB)"
+  "settings.launchbox.download": "Hämta (~110 MB)",
+  "settings.mods_quick.plugin_one": "Plugin nr {n}",
+  "settings.mods_quick.plugin_range": "Plugins nr {first}-{last}",
+  "settings.mods_quick.loot_align": "Anpassa listan efter LOOT",
+  "settings.mods_quick.loot_align_tip": "Flyttar mods efter pluginordningen. Det ändrar vilken mod som vinner vid samma fil."
 }

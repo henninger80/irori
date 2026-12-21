@@ -3288,5 +3288,9 @@
   "settings.field.lutris.tip": "게임을 열 때 비어 있는 설명, 장르 및 아트워크를 채웁니다.",
   "settings.field.wikipedia.label": "위키백과",
   "settings.field.wikipedia.tip": "다른 소스에 설명이 없을 때 마지막 수단으로 번역된 게임 요약을 가져옵니다.",
-  "settings.launchbox.download": "다운로드 (~110 MB)"
+  "settings.launchbox.download": "다운로드 (~110 MB)",
+  "settings.mods_quick.plugin_one": "플러그인 #{n}",
+  "settings.mods_quick.plugin_range": "플러그인 #{first}-{last}",
+  "settings.mods_quick.loot_align": "목록을 LOOT에 맞추기",
+  "settings.mods_quick.loot_align_tip": "플러그인 순서에 맞춰 모드를 이동합니다. 같은 파일을 가진 모드 중 우선하는 모드가 바뀝니다."
 }

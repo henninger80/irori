@@ -2,6 +2,7 @@
 //! from, which files they fight over, and installing more from a file,
 //! Thunderstore or Nexus Mods. The work happens in `irori_services::mods`.
 
+mod autoscroll;
 mod details;
 mod fomod;
 mod link;
@@ -24,8 +25,8 @@ use gpui_kit::component::button::{Button, ButtonVariants as _};
 use gpui_kit::component::{Icon, Sizable as _, WindowExt as _, h_flex, v_flex};
 use gpui_kit::{
     AnyElement, App, AppContext as _, Context, Div, ElementId, Entity, InteractiveElement as _,
-    IntoElement, ParentElement, Pixels, Render, SharedString, Size, Styled, Subscription, Task,
-    Window, div, px, size,
+    IntoElement, ParentElement, Pixels, Render, ScrollHandle, SharedString, Size, Styled,
+    Subscription, Task, Window, div, px, size,
 };
 use irori_core::{Event, GameId, GameInfo};
 use irori_mods::DeployMethod;
@@ -67,6 +68,9 @@ pub struct ModsPanel {
     tab: workshop::ModsTab,
     workshop: Option<Entity<workshop::WorkshopPanel>>,
     sizes: Rc<Vec<Size<Pixels>>>,
+    /// The game page's scroll, moved while a mod is dragged to its edge.
+    page_scroll: Option<ScrollHandle>,
+    autoscroll: Option<Task<()>>,
     sized_for: (usize, Pixels),
     images: Entity<LruImageCache>,
     _art: Subscription,
@@ -108,6 +112,8 @@ impl ModsPanel {
             tab: workshop::ModsTab::Installed,
             workshop: None,
             sizes: Rc::new(Vec::new()),
+            page_scroll: None,
+            autoscroll: None,
             sized_for: (usize::MAX, px(0.)),
             images: LruImageCache::new(32, cx),
             _art: cx.observe(&store, |_, _, cx| cx.notify()),

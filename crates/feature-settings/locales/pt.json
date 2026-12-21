@@ -3288,5 +3288,9 @@
   "settings.field.lutris.tip": "Preenche descrições, géneros e imagens em falta ao abrir um jogo.",
   "settings.field.wikipedia.label": "Wikipédia",
   "settings.field.wikipedia.tip": "Resumo localizado em último recurso quando nenhuma outra fonte tem descrição.",
-  "settings.launchbox.download": "Transferir (~110 MB)"
+  "settings.launchbox.download": "Transferir (~110 MB)",
+  "settings.mods_quick.plugin_one": "Plugin n.º {n}",
+  "settings.mods_quick.plugin_range": "Plugins n.º {first}-{last}",
+  "settings.mods_quick.loot_align": "Ajustar lista ao LOOT",
+  "settings.mods_quick.loot_align_tip": "Move os mods conforme a ordem dos plugins. Muda qual mod vence quando dois têm o mesmo ficheiro."
 }

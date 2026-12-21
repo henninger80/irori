@@ -3288,5 +3288,9 @@
   "settings.field.lutris.tip": "Дополняет отсутствующие описания, жанры и изображения при открытии игры.",
   "settings.field.wikipedia.label": "Википедия",
   "settings.field.wikipedia.tip": "Локализованная сводка в последнюю очередь, если у других источников нет описания.",
-  "settings.launchbox.download": "Скачать (~110 МБ)"
+  "settings.launchbox.download": "Скачать (~110 МБ)",
+  "settings.mods_quick.plugin_one": "Плагин № {n}",
+  "settings.mods_quick.plugin_range": "Плагины № {first}-{last}",
+  "settings.mods_quick.loot_align": "Выровнять список по LOOT",
+  "settings.mods_quick.loot_align_tip": "Перемещает моды по порядку плагинов. Меняется, какой мод побеждает при одинаковых файлах."
 }

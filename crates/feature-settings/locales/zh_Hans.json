@@ -3288,5 +3288,9 @@
   "settings.field.lutris.tip": "打开游戏时自动补全缺失的简介、类型和图片。",
   "settings.field.wikipedia.label": "维基百科",
   "settings.field.wikipedia.tip": "当其他来源均无简介时，作为最后备选获取本地化游戏摘要。",
-  "settings.launchbox.download": "下载（约 110 MB）"
+  "settings.launchbox.download": "下载（约 110 MB）",
+  "settings.mods_quick.plugin_one": "插件 #{n}",
+  "settings.mods_quick.plugin_range": "插件 #{first}-{last}",
+  "settings.mods_quick.loot_align": "按 LOOT 调整列表",
+  "settings.mods_quick.loot_align_tip": "按插件顺序移动模组。这会改变两个模组含相同文件时由哪个生效。"
 }

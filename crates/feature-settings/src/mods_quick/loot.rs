@@ -38,6 +38,19 @@ impl ModsQuickPanel {
                     .into_any_element(),
             );
         }
+        if sorted {
+            buttons.push(
+                Button::new("mq-loot-align")
+                    .outline()
+                    .xsmall()
+                    .rounded(CAPSULE_RADIUS)
+                    .tooltip(t("settings.mods_quick.loot_align_tip"))
+                    .disabled(locked)
+                    .label(t("settings.mods_quick.loot_align"))
+                    .on_click(cx.listener(|this, _, w, cx| this.align_to_plugins(w, cx)))
+                    .into_any_element(),
+            );
+        }
         buttons.push(
             Button::new("mq-loot-sort")
                 .outline()
@@ -59,6 +72,18 @@ impl ModsQuickPanel {
         }
         let (b, id) = (backend(cx).clone(), self.id.clone());
         let task = run(cx, async move { b.sort_plugins(&id).await });
+        self.finish_loot(task, window, cx);
+    }
+
+    fn align_to_plugins(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if self.mutating {
+            return;
+        }
+        let (b, id) = (backend(cx).clone(), self.id.clone());
+        let task = run(
+            cx,
+            async move { b.align_mods_to_plugins(&id).await.map(|()| 0) },
+        );
         self.finish_loot(task, window, cx);
     }
 
@@ -105,4 +130,22 @@ impl ModsQuickPanel {
         })
         .detach();
     }
+}
+
+/// Where a mod's plugins load among the mods' plugins, for its details line.
+pub(super) fn plugin_label(view: &ModsView, mod_id: &str) -> Option<String> {
+    let &(first, last) = view.plugin_numbers.get(mod_id)?;
+    Some(if first == last {
+        t_args(
+            "settings.mods_quick.plugin_one",
+            &[("n", &first.to_string())],
+        )
+        .to_string()
+    } else {
+        t_args(
+            "settings.mods_quick.plugin_range",
+            &[("first", &first.to_string()), ("last", &last.to_string())],
+        )
+        .to_string()
+    })
 }

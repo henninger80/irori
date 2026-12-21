@@ -346,8 +346,8 @@ impl ModsQuickPanel {
         if let Some(ver) = entry.version.as_deref().filter(|v| !v.is_empty()) {
             meta_parts.push(format!("v{ver}"));
         }
-        meta_parts.push(source_label(&entry.source).to_string());
-        meta_parts.push(files_str);
+        meta_parts.extend([source_label(&entry.source).to_string(), files_str]);
+        meta_parts.extend(super::loot::plugin_label(view, &entry.id));
         if entry.size > 0 {
             meta_parts.push(irori_core::util::format_bytes(entry.size));
         }

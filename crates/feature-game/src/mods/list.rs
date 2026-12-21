@@ -107,6 +107,9 @@ impl ModsPanel {
             .child(
                 surface_box(cx)
                     .id("mods-list")
+                    .on_drag_move::<DraggedMod>(
+                        cx.listener(|this, _, w, cx| this.follow_drag(w, cx)),
+                    )
                     .w_full()
                     .h(rems(ROW_REMS * count.min(VISIBLE_ROWS) as f32))
                     .overflow_hidden()

@@ -384,8 +384,11 @@ impl GamePage {
         cx: &mut Context<Self>,
     ) -> AnyElement {
         let game = game.clone();
+        let scroll = self.scroll.clone();
         self.mods
-            .get_or_insert_with(|| cx.new(|cx| crate::mods::ModsPanel::new(game, window, cx)))
+            .get_or_insert_with(|| {
+                cx.new(|cx| crate::mods::ModsPanel::new(game, window, cx).scrolling(scroll))
+            })
             .clone()
             .into_any_element()
     }

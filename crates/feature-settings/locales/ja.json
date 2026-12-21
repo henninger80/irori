@@ -3288,5 +3288,9 @@
   "settings.field.lutris.tip": "ゲームを開いたときに不足している説明、ジャンル、アートワークを補完します。",
   "settings.field.wikipedia.label": "Wikipedia",
   "settings.field.wikipedia.tip": "他のソースに説明がない場合の最終フォールバックとしてローカライズされた概要を取得します。",
-  "settings.launchbox.download": "ダウンロード（約110 MB）"
+  "settings.launchbox.download": "ダウンロード（約110 MB）",
+  "settings.mods_quick.plugin_one": "プラグイン #{n}",
+  "settings.mods_quick.plugin_range": "プラグイン #{first}-{last}",
+  "settings.mods_quick.loot_align": "リストを LOOT に合わせる",
+  "settings.mods_quick.loot_align_tip": "プラグインの順序に合わせて MOD を並べ替えます。同じファイルを持つ MOD の優先が変わります。"
 }

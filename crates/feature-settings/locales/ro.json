@@ -3288,5 +3288,9 @@
   "settings.field.lutris.tip": "Completează descrierile, genurile și imaginile lipsă când deschizi un joc.",
   "settings.field.wikipedia.label": "Wikipedia",
   "settings.field.wikipedia.tip": "Rezumat localizat ca ultimă soluție când nicio altă sursă nu are o descriere.",
-  "settings.launchbox.download": "Descarcă (~110 MB)"
+  "settings.launchbox.download": "Descarcă (~110 MB)",
+  "settings.mods_quick.plugin_one": "Plugin nr. {n}",
+  "settings.mods_quick.plugin_range": "Pluginuri nr. {first}-{last}",
+  "settings.mods_quick.loot_align": "Potrivește lista cu LOOT",
+  "settings.mods_quick.loot_align_tip": "Mută modurile după ordinea pluginurilor. Se schimbă ce mod câștigă pentru același fișier."
 }
