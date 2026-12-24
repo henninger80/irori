@@ -30,7 +30,12 @@ pub mod mod_store;
 mod mod_store_detail;
 pub mod mods;
 mod nexus_download_watch;
+#[cfg(test)]
+mod test_paths;
+pub mod wabbajack;
 pub mod workshop;
+
+use wabbajack::{InstalledList, ListFile, Modlist, WabbajackRun};
 
 pub use irori_mods::fomod as mod_fomod;
 pub use launch_hook::register;
@@ -415,6 +420,44 @@ pub trait ModsServiceExt {
         path: PathBuf,
     ) -> bool;
     fn deliver_collection_companion_done(&self, domain: &str, mod_id: u64) -> bool;
+    /// The gallery's Wabbajack lists for the game.
+    fn wabbajack_lists(&self, id: &GameId) -> impl Future<Output = Result<Vec<Modlist>>> + Send;
+    /// What a list downloads.
+    fn wabbajack_contents(&self, list: &str) -> impl Future<Output = Result<Vec<ListFile>>> + Send;
+    fn start_wabbajack(
+        &self,
+        game: GameId,
+        list: Modlist,
+        parent: PathBuf,
+    ) -> impl Future<Output = Result<Arc<WabbajackRun>>> + Send;
+    fn wabbajack_installed(
+        &self,
+        id: &GameId,
+    ) -> impl Future<Output = Result<Vec<InstalledList>>> + Send;
+    fn add_wabbajack_folder(
+        &self,
+        id: &GameId,
+        title: Option<String>,
+        folder: PathBuf,
+    ) -> impl Future<Output = Result<()>> + Send;
+    /// Forget a modlist; its files stay.
+    fn forget_wabbajack(
+        &self,
+        id: &GameId,
+        folder: PathBuf,
+    ) -> impl Future<Output = Result<()>> + Send;
+    /// Delete a modlist with its folder.
+    fn delete_wabbajack(
+        &self,
+        id: &GameId,
+        folder: PathBuf,
+    ) -> impl Future<Output = Result<()>> + Send;
+    /// Start a list's Mod Organizer; returns the files copied to the game.
+    fn launch_wabbajack(
+        &self,
+        id: &GameId,
+        folder: PathBuf,
+    ) -> impl Future<Output = Result<usize>> + Send;
     /// The game's installed collections that still have mods.
     fn installed_collections(
         &self,

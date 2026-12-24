@@ -12,6 +12,7 @@ loot = ["irori-mods/loot"]
 
 [dependencies]
 irori-core.workspace = true
+irori-depot.workspace = true
 irori-extras.workspace = true
 irori-mods.workspace = true
 irori-runtime.workspace = true

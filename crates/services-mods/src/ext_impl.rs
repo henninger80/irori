@@ -17,6 +17,7 @@ use irori_mods::{
 };
 use irori_services::{Backend, LaunchParams};
 
+use crate::wabbajack::{InstalledList, ListFile, Modlist, WabbajackRun};
 use crate::workshop::{self, WorkshopCard, WorkshopPage};
 use crate::{
     CollectionPage, CollectionPreview, CollectionRemoval, CollectionReport, CollectionRun,
@@ -447,6 +448,40 @@ impl ModsServiceExt for Backend {
     }
     fn deliver_collection_companion_done(&self, domain: &str, mod_id: u64) -> bool {
         Svc(self).deliver_collection_companion_done(domain, mod_id)
+    }
+    async fn wabbajack_lists(&self, id: &GameId) -> Result<Vec<Modlist>> {
+        Svc(self).wabbajack_lists(id).await
+    }
+    async fn wabbajack_contents(&self, list: &str) -> Result<Vec<ListFile>> {
+        Svc(self).wabbajack_contents(list).await
+    }
+    async fn start_wabbajack(
+        &self,
+        game: GameId,
+        list: Modlist,
+        parent: PathBuf,
+    ) -> Result<Arc<WabbajackRun>> {
+        Svc(self).start_wabbajack(game, list, parent).await
+    }
+    async fn wabbajack_installed(&self, id: &GameId) -> Result<Vec<InstalledList>> {
+        Svc(self).wabbajack_installed(id).await
+    }
+    async fn add_wabbajack_folder(
+        &self,
+        id: &GameId,
+        title: Option<String>,
+        folder: PathBuf,
+    ) -> Result<()> {
+        Svc(self).add_wabbajack_folder(id, title, folder).await
+    }
+    async fn forget_wabbajack(&self, id: &GameId, folder: PathBuf) -> Result<()> {
+        Svc(self).forget_wabbajack(id, folder).await
+    }
+    async fn delete_wabbajack(&self, id: &GameId, folder: PathBuf) -> Result<()> {
+        Svc(self).delete_wabbajack(id, folder).await
+    }
+    async fn launch_wabbajack(&self, id: &GameId, folder: PathBuf) -> Result<usize> {
+        Svc(self).launch_wabbajack(id, folder).await
     }
     async fn installed_collections(&self, id: &GameId) -> Result<Vec<InstalledCollectionSummary>> {
         Svc(self).installed_collections(id).await
