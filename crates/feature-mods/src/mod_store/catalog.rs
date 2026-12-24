@@ -316,6 +316,17 @@ impl ModStoreSection {
         if is_steam_game {
             providers.push(StoreModProviderKind::SteamWorkshop);
         }
+        let modlists = self.collections.show_modlists;
+        let wabbajack = irori_services_mods::wabbajack::offered().then(|| {
+            segmented_pill("mod-store-prov-wabbajack", modlists, c.primary, cx)
+                .child(Icon::new(IconName::Package).xsmall())
+                .child("Wabbajack")
+                .on_click(cx.listener(|this, _, w, cx| {
+                    this.collections.show_modlists = true;
+                    this.ensure_modlists(w, cx);
+                    cx.notify();
+                }))
+        });
         segmented_track(cx)
             .id("mod-store-providers")
             .children(providers.into_iter().enumerate().map(|(ix, prov)| {
@@ -337,14 +348,15 @@ impl ModStoreSection {
                 };
                 segmented_pill(
                     ElementId::Name(format!("mod-store-prov-{ix}").into()),
-                    self.provider == prov,
+                    self.provider == prov && !modlists,
                     c.primary,
                     cx,
                 )
                 .children(prov_icon)
                 .child(prov_label)
                 .on_click(cx.listener(move |this, _, w, cx| {
-                    if this.provider != prov {
+                    let leaving = std::mem::take(&mut this.collections.show_modlists);
+                    if this.provider != prov || leaving {
                         this.provider = prov;
                         if prov == StoreModProviderKind::SteamWorkshop {
                             this.workshop_scope = WorkshopScope::Browse;
@@ -358,6 +370,7 @@ impl ModStoreSection {
                     }
                 }))
             }))
+            .children(wabbajack)
             .into_any_element()
     }
 
@@ -413,6 +426,24 @@ impl ModStoreSection {
         let is_workshop = self.provider == StoreModProviderKind::SteamWorkshop;
         let provider_group = self.render_provider_group(is_steam_game, cx);
         let view_toggle = self.render_view_toggle(cx);
+
+        if self.collections.show_modlists {
+            // The view brings its own search.
+            return v_flex()
+                .flex_1()
+                .min_h_0()
+                .w_full()
+                .gap_2p5()
+                .children(self.render_game_hero(window, cx))
+                .child(h_flex().flex_shrink_0().child(provider_group))
+                .children(
+                    self.collections
+                        .modlists
+                        .clone()
+                        .map(|view| div().flex_1().min_h_0().w_full().child(view)),
+                )
+                .into_any_element();
+        }
 
         let controls_row = row_between()
             .flex_shrink_0()

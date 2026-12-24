@@ -21,7 +21,7 @@ pub use nexus_window::open_nexus_companion;
 mod render;
 mod scope;
 mod selection;
-mod ui;
+pub(crate) mod ui;
 
 use std::collections::HashMap;
 use std::future::Future;
@@ -461,6 +461,9 @@ impl ModStoreSection {
         self.expanded_mod_files.clear();
         self.clear_config_state();
         self.load_installed(window, cx);
+        if self.collections.show_modlists {
+            self.ensure_modlists(window, cx);
+        }
         if matches!(
             self.sub_view,
             ModStoreSubView::Config | ModStoreSubView::Installed

@@ -11,6 +11,7 @@ mod installed_collections;
 mod link;
 mod list;
 mod loot;
+mod modlists;
 mod nexus;
 mod render;
 #[cfg(test)]
@@ -36,6 +37,7 @@ use irori_mods::DeployMethod;
 use irori_mods::thunderstore::Community;
 use irori_services::Backend;
 use irori_services_mods::mod_batch::{ArchiveBatch, InstalledSelection};
+use irori_services_mods::wabbajack::InstalledList;
 use irori_services_mods::{
     InstallOutcome, InstalledCollectionSummary, ModProgress, ModsServiceExt as _, ModsView,
 };
@@ -65,6 +67,8 @@ pub struct ModsPanel {
     selected: Option<String>,
     bulk_selection: InstalledSelection,
     tool_output: Option<(String, usize)>,
+    /// Wabbajack modlists installed for this game.
+    modlists: Vec<InstalledList>,
     /// Nexus Mods collections installed into this game.
     collections: Vec<InstalledCollectionSummary>,
     busy: Option<Busy>,
@@ -131,6 +135,7 @@ impl ModsPanel {
             bulk_selection: InstalledSelection::default(),
             tool_output: None,
             collections: Vec::new(),
+            modlists: Vec::new(),
             busy: None,
             archive_batch: None,
             sorting: false,
@@ -170,6 +175,7 @@ impl ModsPanel {
             Err(e) => this.view = Load::Failed(format!("{e:#}").into()),
         });
         self.load_collections(window, cx);
+        self.load_modlists(window, cx);
     }
 
     fn load_community(&mut self, window: &mut Window, cx: &mut Context<Self>) {
@@ -492,6 +498,10 @@ impl ModsPanel {
         );
     }
 
+    fn open_modlists(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        crate::wabbajack::open_wabbajack_dialog(self.id.clone(), window, cx);
+    }
+
     fn workshop_panel(
         &mut self,
         window: &mut Window,
@@ -559,6 +569,7 @@ impl Render for ModsPanel {
                 ),
                 Load::Ready(view) if view.list.mods.is_empty() => v_flex()
                     .gap_4()
+                    .children(self.render_modlists(cx))
                     .child(self.render_empty(cx))
                     .child(self.render_options(&view, cx))
                     .into_any_element(),
@@ -568,6 +579,7 @@ impl Render for ModsPanel {
                     v_flex()
                         .gap_4()
                         .children(self.render_loot(&view, cx))
+                        .children(self.render_modlists(cx))
                         .children(self.render_installed_collections(cx))
                         .child(list)
                         .children(details)
@@ -593,26 +605,26 @@ fn cap_btn(id: impl Into<ElementId>, label: SharedString) -> Button {
     Button::new(id).small().rounded(CAPSULE_RADIUS).label(label)
 }
 
-pub(super) fn btn_primary(id: impl Into<ElementId>, label: SharedString) -> Button {
+pub(crate) fn btn_primary(id: impl Into<ElementId>, label: SharedString) -> Button {
     cap_btn(id, label).primary()
 }
 
-pub(super) fn btn_outline(id: impl Into<ElementId>, label: SharedString) -> Button {
+pub(crate) fn btn_outline(id: impl Into<ElementId>, label: SharedString) -> Button {
     cap_btn(id, label).outline()
 }
 
-pub(super) fn btn_ghost(id: impl Into<ElementId>, label: SharedString) -> Button {
+pub(crate) fn btn_ghost(id: impl Into<ElementId>, label: SharedString) -> Button {
     cap_btn(id, label).ghost()
 }
 
-pub(super) fn muted_sm(text: impl Into<SharedString>, cx: &App) -> Div {
+pub(crate) fn muted_sm(text: impl Into<SharedString>, cx: &App) -> Div {
     div()
         .text_sm()
         .text_color(UiColors::of(cx).muted)
         .child(text.into())
 }
 
-pub(super) fn muted_xs(text: impl Into<SharedString>, cx: &App) -> Div {
+pub(crate) fn muted_xs(text: impl Into<SharedString>, cx: &App) -> Div {
     div()
         .text_xs()
         .text_color(UiColors::of(cx).muted)
@@ -644,7 +656,7 @@ pub(super) fn load_error_retry(
         .into_any_element()
 }
 
-pub(super) fn spawn_update<V: 'static, T: 'static>(
+pub(crate) fn spawn_update<V: 'static, T: 'static>(
     task: irori_ui::BackendTask<T>,
     window: &mut Window,
     cx: &mut Context<V>,
@@ -662,7 +674,7 @@ pub(super) fn spawn_update<V: 'static, T: 'static>(
     .detach();
 }
 
-pub(super) fn spawn_progress_ticker<V: 'static>(
+pub(crate) fn spawn_progress_ticker<V: 'static>(
     window: &mut Window,
     cx: &mut Context<V>,
 ) -> Task<()> {

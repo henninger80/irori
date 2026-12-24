@@ -9,7 +9,6 @@ pub(crate) fn isolate_paths() {
     static ONCE: Once = Once::new();
     let root = std::env::temp_dir().join(format!("irori-services-mods-{}", std::process::id()));
     ONCE.call_once(|| {
-        let _ = irori_core::fs_guard::remove_dir_all(&root);
         Paths::init(Paths::under(&root));
     });
     assert!(

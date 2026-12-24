@@ -8,13 +8,15 @@ pub(crate) use import_modal::open_import_collection_modal;
 use crate::collection_manage::{activity_mark, collection_buttons};
 use crate::collection_modal::{CollectionModalStart, open_collection_modal};
 use crate::collection_tile::collection_tile;
+use crate::wabbajack::WabbajackView;
 use gpui_kit::assets::IconName;
 use gpui_kit::component::button::Button;
 use gpui_kit::component::scroll::ScrollableElement as _;
 use gpui_kit::component::{Icon, Sizable as _, h_flex, v_flex};
 use gpui_kit::{
-    AnyElement, Context, InteractiveElement as _, IntoElement as _, ParentElement as _,
-    SharedString, StatefulInteractiveElement as _, Styled as _, Task, Window, div,
+    AnyElement, AppContext as _, Context, Entity, InteractiveElement as _, IntoElement as _,
+    ParentElement as _, SharedString, StatefulInteractiveElement as _, Styled as _, Task, Window,
+    div,
 };
 use irori_core::Event;
 use irori_services_mods::{
@@ -59,6 +61,9 @@ pub(super) struct CollectionsState {
     pub generation: u64,
     /// The selected game's installed collections, by slug.
     pub installed: HashMap<String, InstalledCollectionSummary>,
+    /// The Wabbajack tab is on show.
+    pub show_modlists: bool,
+    pub modlists: Option<Entity<WabbajackView>>,
     /// Follows mod changes, so the marks stay current.
     follow: Option<Task<()>>,
 }
@@ -228,6 +233,20 @@ impl ModStoreSection {
                 }
             }
         }));
+    }
+
+    /// The Wabbajack view of the selected game, made anew when the game
+    /// changed.
+    pub(super) fn ensure_modlists(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let Some(game) = self.selected_game.clone() else {
+            self.collections.modlists = None;
+            return;
+        };
+        let current = self.collections.modlists.as_ref();
+        if current.is_none_or(|view| view.read(cx).game != game) {
+            let view = cx.new(|cx| WabbajackView::new(game, true, window, cx));
+            self.collections.modlists = Some(view);
+        }
     }
 
     pub(super) fn render_nexus_subbar(&self, cx: &mut Context<Self>) -> AnyElement {
