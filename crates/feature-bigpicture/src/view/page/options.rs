@@ -139,8 +139,8 @@ pub(super) fn options_perf_section(
             {
                 Some(t("bigpicture.perf.tab.system"))
             }
-            PerfRow::RtssInstall | PerfRow::HudEnabled
-                if !matches!(prev, Some(PerfRow::RtssInstall)) =>
+            PerfRow::RtssStatus | PerfRow::HudEnabled
+                if !matches!(prev, Some(PerfRow::RtssStatus)) =>
             {
                 Some(t("bigpicture.options.section.overlay"))
             }
@@ -194,11 +194,7 @@ pub(super) fn perf_row_icon(row: &PerfRow) -> IconName {
         PerfRow::SteamApply => IconName::RefreshCw,
         PerfRow::HudEnabled | PerfRow::MetricFps | PerfRow::MetricFps1Low => IconName::Gauge,
         PerfRow::MetricFrametimeGraph => IconName::ChartColumn,
-        PerfRow::FpsLimit
-        | PerfRow::FpsLimitMethod
-        | PerfRow::RtssFramePacing
-        | PerfRow::RtssMaxPrecision
-        | PerfRow::BgFpsCap => IconName::Timer,
+        PerfRow::FpsLimit | PerfRow::FpsLimitMethod | PerfRow::BgFpsCap => IconName::Timer,
         PerfRow::Vsync => IconName::RefreshCw,
         PerfRow::MetricGpu => IconName::Gpu,
         PerfRow::MetricCpu => IconName::Cpu,
@@ -229,10 +225,8 @@ pub(super) fn perf_row_icon(row: &PerfRow) -> IconName {
         | PerfRow::OptiFgInput
         | PerfRow::OptiFgOutput
         | PerfRow::OptiMlfgRdna3 => IconName::Layers,
-        PerfRow::RtssInstall
-        | PerfRow::FgInstall(_)
-        | PerfRow::ShaderPack(_)
-        | PerfRow::OptiInstall => IconName::Download,
+        PerfRow::RtssStatus => IconName::Activity,
+        PerfRow::FgInstall(_) | PerfRow::ShaderPack(_) | PerfRow::OptiInstall => IconName::Download,
         PerfRow::VkBasaltEnabled
         | PerfRow::VkCas
         | PerfRow::VkFxaa
@@ -349,7 +343,7 @@ impl BigPictureView {
         cx: &App,
     ) -> Vec<OptionItem> {
         let id = game.id();
-        let managed = irori_ui::backend(cx).store_manages_installs(id.runner);
+        let managed = irori_ui::backend(cx).store_manages_installs(&id.runner);
         let ludusavi_missing =
             self.page.as_ref().and_then(|p| p.extras.ludusavi_installed) == Some(false);
         let can_manage_dir = managed && !matches!(id.runner, Runner::Sideload | Runner::Emulation);

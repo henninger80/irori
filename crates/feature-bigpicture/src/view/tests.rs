@@ -178,7 +178,7 @@ struct FakeStore {
 #[async_trait]
 impl Store for FakeStore {
     fn runner(&self) -> Runner {
-        self.runner
+        self.runner.clone()
     }
     async fn init(&self) -> Result<()> {
         Ok(())
@@ -348,10 +348,10 @@ fn start_backend_unlocked() -> Backend {
         let games = library();
         let store = |runner: Runner| -> DynStore {
             Arc::new(FakeStore {
-                runner,
+                runner: runner.clone(),
                 games: games
                     .iter()
-                    .filter(|g| g.runner() == runner)
+                    .filter(|g| g.runner_ref() == &runner)
                     .cloned()
                     .collect(),
             })
@@ -2332,13 +2332,17 @@ fn performance_studio_collapses_off_sections_and_syncs_steam_launch_options(
             && app.game.gamescope.enabled == Some(false)
     });
 
-    // Open Performance Studio on HUD tab: with HUD Off, only HudEnabled + FpsLimit appear.
+    // Open Performance Studio on HUD tab: with HUD Off, Windows shows the
+    // external RTSS status card + HudEnabled (no Irori-managed FpsLimit),
+    // while Linux/macOS show HudEnabled + FpsLimit.
     view.update(cx, |v, cx| v.open_perf_studio(PerfTab::Hud, cx));
     cx.read(|cx| {
-        assert_eq!(
-            view.read(cx).perf_studio_rows(cx),
+        let expected = if cfg!(target_os = "windows") {
+            vec![PerfRow::RtssStatus, PerfRow::HudEnabled]
+        } else {
             vec![PerfRow::HudEnabled, PerfRow::FpsLimit]
-        );
+        };
+        assert_eq!(view.read(cx).perf_studio_rows(cx), expected);
     });
 
     // Enable HUD -> split MetricFps and MetricFrametimeGraph rows appear.
